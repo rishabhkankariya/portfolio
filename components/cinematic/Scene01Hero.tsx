@@ -1,199 +1,171 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import {
-  FaArrowRight,
-  FaFileDownload,
-  FaShieldAlt,
-  FaInfinity,
-  FaExpandArrowsAlt,
-  FaServer,
-  FaCloud,
-} from "react-icons/fa";
-import { CandyButton } from "../CandyButton";
-import { RotatingStar } from "../GeometricShapes";
+  ArrowRight,
+  FileDown,
+  ShieldCheck,
+  Infinity as InfinityIcon,
+  Maximize2,
+  Server,
+  Cloud,
+  Boxes,
+} from "lucide-react";
+import { Button } from "../ui/Button";
+import { Spotlight } from "../motion-primitives/Spotlight";
+import { AnimatedTabs } from "../motion-primitives/AnimatedTabs";
+import CloudCore3D from "./CloudCore3D";
 import CloudArchitectureDiagram from "./CloudArchitectureDiagram";
 
 export default function Scene01Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const [visualMode, setVisualMode] = useState<"3d" | "topology">("3d");
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !heroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-stagger", {
+        y: 18,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={heroRef}
       id="hero"
-      className="cinematic-scene relative w-full pt-14 sm:pt-16 pb-8 px-4 sm:px-8 flex flex-col items-center justify-center overflow-hidden"
+      className="cinematic-scene relative w-full pt-24 sm:pt-28 pb-10 px-4 sm:px-8 flex flex-col items-center justify-center overflow-hidden"
     >
-      {/* 1. Soft Borderless Background Geometric Decorators */}
-      <div className="absolute top-[18%] left-2 sm:left-6 w-56 sm:w-72 h-56 sm:h-72 rounded-full bg-[#FDE68A]/60 dark:bg-[#FBBF24]/10 -z-10 pointer-events-none" />
-      <div className="absolute top-14 right-12 hidden lg:block pointer-events-none -z-10">
-        <RotatingStar size={36} color="#F472B6" />
-      </div>
-
-      {/* 2. Centerpiece: Asymmetrical Editorial Grid */}
-      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center z-10">
-        {/* Left Column: Badges, Display Typography, Description & Value Matrix */}
-        <div className="lg:col-span-6 flex flex-col items-start gap-3 relative">
-          {/* Section Badge with Clearance */}
-          <div className="flex items-center gap-2.5">
-            <span className="sticker-badge bg-[#FBBF24] text-[#1E293B] text-[11px] py-0.5 px-3">
-              <span className="w-2 h-2 rounded-full bg-[#1E293B] animate-ping" />
-              <span>SYSTEM ARCHITECTURE</span>
+      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center z-10">
+        {/* Left Column */}
+        <div className="lg:col-span-6 flex flex-col items-start gap-4">
+          <div className="hero-stagger">
+            <span className="tech-badge text-blue-600 dark:text-cyan-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>SYSTEM ARCHITECTURE · CLOUD &amp; DEVOPS</span>
             </span>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1], delay: 0.1 }}
-            className="relative"
-          >
-            <h1 className="text-3xl sm:text-4xl lg:text-[36px] xl:text-[40px] font-black text-[#1E293B] dark:text-white uppercase tracking-tight leading-[1.06]">
-              <span>CLOUD</span> <br />
-              <span className="text-[#8B5CF6] dark:text-[#A78BFA]">ARCHITECTURE</span> <br />
-              <span className="text-[#34D399] dark:text-[#4ADE80]">BUILT FOR SCALE</span> <br />
-              <span className="text-[#8B5CF6] dark:text-[#A78BFA]">& RELIABILITY</span>
-            </h1>
-          </motion.div>
+          <h1 className="hero-stagger text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-extrabold text-[var(--text-color)] tracking-tight leading-[1.08]">
+            Cloud Architecture <br />
+            <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
+              Built for Scale
+            </span>{" "}
+            <br />
+            &amp; High Reliability
+          </h1>
 
-          <div className="w-12 h-0.5 border-t-2 border-dashed border-[#1E293B]/30 dark:border-white/20" />
+          <p className="hero-stagger text-sm sm:text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
+            Designing production-grade, fault-tolerant infrastructure across AWS and Azure—combining containerized Kubernetes workloads, declarative Terraform IaC, and zero-downtime CI/CD automation.
+          </p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1], delay: 0.15 }}
-            className="text-xs sm:text-sm text-[#1E293B]/80 dark:text-[#94A3B8] max-w-xl font-medium leading-relaxed"
-          >
-            Designed a modern, secure, and scalable cloud infrastructure on AWS using containerized microservices, managed databases, and CI/CD automation to ensure high availability and performance.
-          </motion.p>
-
-          {/* 4 Feature Badges (2x2 Grid) */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1], delay: 0.2 }}
-            className="grid grid-cols-2 gap-2 w-full max-w-lg"
-          >
-            <div className="flex items-center gap-2 p-1.5 rounded-xl bg-white dark:bg-[#1E293B] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] dark:shadow-[2px_2px_0px_0px_#F8FAFC]">
-              <div className="w-5 h-5 rounded-lg bg-[#8B5CF6]/20 text-[#8B5CF6] flex items-center justify-center font-bold">
-                <FaExpandArrowsAlt size={9} />
+          {/* 4 Capability Pillars */}
+          <div className="hero-stagger grid grid-cols-2 gap-2.5 w-full max-w-lg pt-1">
+            {[
+              {
+                label: "Scalable & Elastic",
+                icon: <Maximize2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />,
+              },
+              {
+                label: "Secure by Design",
+                icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />,
+              },
+              {
+                label: "Highly Available",
+                icon: <Server className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />,
+              },
+              {
+                label: "GitOps Automated",
+                icon: <InfinityIcon className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />,
+              },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-2xs"
+              >
+                <div className="w-7 h-7 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center shrink-0">
+                  {item.icon}
+                </div>
+                <span className="text-xs font-semibold text-[var(--text-color)]">
+                  {item.label}
+                </span>
               </div>
-              <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#1E293B] dark:text-white">
-                Scalable & Elastic
-              </span>
-            </div>
+            ))}
+          </div>
 
-            <div className="flex items-center gap-2 p-1.5 rounded-xl bg-white dark:bg-[#1E293B] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] dark:shadow-[2px_2px_0px_0px_#F8FAFC]">
-              <div className="w-5 h-5 rounded-lg bg-[#34D399]/20 text-[#10B981] flex items-center justify-center font-bold">
-                <FaShieldAlt size={9} />
-              </div>
-              <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#1E293B] dark:text-white">
-                Secure by Design
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 p-1.5 rounded-xl bg-white dark:bg-[#1E293B] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] dark:shadow-[2px_2px_0px_0px_#F8FAFC]">
-              <div className="w-5 h-5 rounded-lg bg-[#FBBF24]/20 text-[#D97706] flex items-center justify-center font-bold">
-                <FaServer size={9} />
-              </div>
-              <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#1E293B] dark:text-white">
-                Highly Available
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 p-1.5 rounded-xl bg-white dark:bg-[#1E293B] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] dark:shadow-[2px_2px_0px_0px_#F8FAFC]">
-              <div className="w-5 h-5 rounded-lg bg-[#38BDF8]/20 text-[#0284C7] flex items-center justify-center font-bold">
-                <FaInfinity size={9} />
-              </div>
-              <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#1E293B] dark:text-white">
-                Automated Deployments
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Built For The Future Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1], delay: 0.25 }}
-            className="w-full max-w-lg p-2 rounded-xl border-2 border-dashed border-[#1E293B]/30 dark:border-white/20 bg-white/70 dark:bg-[#1E293B]/70"
-          >
-            <div className="flex items-center gap-1.5 mb-0.5">
-              <span className="w-4 h-4 rounded-full bg-[#8B5CF6] text-white flex items-center justify-center text-[9px] font-black">
-                ★
-              </span>
-              <span className="text-[11px] font-mono font-black text-[#1E293B] dark:text-white">
-                Built for the future.
-              </span>
-            </div>
-            <p className="text-[10px] font-mono text-[#64748B] dark:text-[#94A3B8]">
-              This architecture empowers continuous delivery, observability, and effortless scaling.
-            </p>
-          </motion.div>
-
-          {/* Candy Action Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1], delay: 0.3 }}
-            className="pt-1 flex flex-wrap items-center gap-3"
-          >
-            <CandyButton
-              href="#projects"
-              variant="primary"
-              icon={<FaArrowRight size={10} />}
-            >
+          {/* CTA Actions */}
+          <div className="hero-stagger pt-2 flex flex-wrap items-center gap-3">
+            <Button href="#projects" variant="primary" icon={<ArrowRight className="w-4 h-4" />}>
               Explore Selected Works
-            </CandyButton>
+            </Button>
 
-            <CandyButton
+            <Button
               href="/Profile (1).pdf"
               variant="secondary"
               external
-              icon={<FaFileDownload size={10} />}
+              icon={<FileDown className="w-4 h-4" />}
             >
               Download Resume
-            </CandyButton>
-          </motion.div>
+            </Button>
+          </div>
         </div>
 
-        {/* Right Column: Full Interactive Cloud Architecture Topology Sticker Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.34, 1.56, 0.64, 1], delay: 0.2 }}
-          className="lg:col-span-6 w-full flex flex-col items-center lg:items-end"
-        >
-          {/* Architecture Badge */}
-          <div className="w-full max-w-[450px] flex justify-end mb-2">
-            <span className="sticker-badge bg-[#38BDF8] text-[#1E293B] text-xs py-1 px-3">
-              <FaCloud size={11} />
-              <span>AWS & K8S PRODUCTION</span>
+        {/* Right Column: Interactive 3D Cluster Core & Architecture Topology */}
+        <div className="hero-stagger lg:col-span-6 w-full flex flex-col items-center lg:items-end">
+          <div className="w-full max-w-[490px] flex items-center justify-between gap-2 mb-3">
+            <AnimatedTabs
+              tabs={[
+                { id: "3d", label: "3D Cluster Core" },
+                { id: "topology", label: "AWS Topology" },
+              ]}
+              activeTab={visualMode}
+              onChange={(id) => setVisualMode(id as "3d" | "topology")}
+            />
+
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono font-medium text-[var(--text-muted)]">
+              {visualMode === "3d" ? (
+                <>
+                  <Boxes className="w-3.5 h-3.5 text-blue-500" />
+                  <span>Three.js WebGL</span>
+                </>
+              ) : (
+                <>
+                  <Cloud className="w-3.5 h-3.5 text-cyan-500" />
+                  <span>Multi-AZ Blueprint</span>
+                </>
+              )}
             </span>
           </div>
 
-          <div className="relative w-full max-w-[450px] rounded-3xl border-2 border-[#1E293B] dark:border-white bg-white dark:bg-[#1E293B] p-3.5 sm:p-4 shadow-[6px_6px_0px_0px_#1E293B] dark:shadow-[6px_6px_0px_0px_#F8FAFC] overflow-hidden bg-dot-grid">
-            <CloudArchitectureDiagram />
-          </div>
-        </motion.div>
+          <Spotlight className="architect-card w-full max-w-[490px] p-4 sm:p-5">
+            {visualMode === "3d" ? <CloudCore3D /> : <CloudArchitectureDiagram />}
+          </Spotlight>
+        </div>
       </div>
 
-      {/* 3. Bottom Status Prompt */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="w-full max-w-6xl mx-auto flex items-center justify-between text-[10px] sm:text-[11px] font-mono font-bold text-[#1E293B] dark:text-[#94A3B8] pt-4 mt-4 border-t-2 border-dashed border-[#1E293B]/20 dark:border-white/10"
-      >
+      {/* Bottom Telemetry Bar */}
+      <div className="w-full max-w-6xl mx-auto flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)] pt-5 mt-8 border-t border-[var(--border-color)]">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#34D399] border border-[#1E293B] animate-pulse" />
-          <span className="tracking-widest uppercase">
-            ALL SYSTEMS DEPLOYED & OPERATIONAL
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="tracking-wider uppercase font-medium">
+            All Systems Operational · Production Ready
           </span>
         </div>
 
         <div className="hidden sm:block tracking-wider uppercase">
-          PRODUCTION ARCHITECTURE ✦ AWS & DEVOPS
+          Rishabh Kankariya · Cloud &amp; DevOps
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

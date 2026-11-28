@@ -2,44 +2,43 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin, FaPaperPlane, FaCheck, FaCopy, FaSpinner, FaArrowUp } from "react-icons/fa";
+import {
+  Mail,
+  MapPin,
+  Send,
+  Check,
+  Copy,
+  Loader2,
+  ArrowUp,
+} from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import { CandyButton } from "../CandyButton";
-import { RotatingStar, SquiggleUnderline } from "../GeometricShapes";
+import { Button } from "../ui/Button";
 
 const socials = [
   {
     name: "GitHub",
     handle: "@rishabhkankariya",
     url: "https://github.com/rishabhkankariya",
-    icon: <FaGithub size={22} />,
-    color: "#FBBF24",
-    textColor: "#1E293B",
+    icon: <FaGithub className="w-5 h-5" />,
   },
   {
     name: "LinkedIn",
     handle: "/in/rishabh-kankariya",
     url: "https://www.linkedin.com/in/rishabh-kankariya-939a34257",
-    icon: <FaLinkedin size={22} />,
-    color: "#38BDF8",
-    textColor: "#1E293B",
+    icon: <FaLinkedin className="w-5 h-5" />,
   },
   {
     name: "Twitter / X",
     handle: "@rishabhkankariya",
     url: "https://x.com/rishabhkankariya",
-    icon: <FaXTwitter size={20} />,
-    color: "#F472B6",
-    textColor: "#FFFFFF",
+    icon: <FaXTwitter size={18} />,
   },
   {
     name: "Direct Email",
-    handle: "rishabhkankariya69",
+    handle: "rishabhkankariya53@gmail.com",
     url: "mailto:rishabhkankariya53@gmail.com",
-    icon: <FaEnvelope size={20} />,
-    color: "#8B5CF6",
-    textColor: "#FFFFFF",
+    icon: <Mail className="w-5 h-5" />,
   },
 ];
 
@@ -62,7 +61,8 @@ export default function Scene09Contact() {
     setIsSubmitting(true);
 
     try {
-      const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfIehg2p2gG0-7cNuoa2lSbZnUANmEy6kaXDdF6UQHBaKiqCQ/formResponse";
+      const googleFormUrl =
+        "https://docs.google.com/forms/d/e/1FAIpQLSfIehg2p2gG0-7cNuoa2lSbZnUANmEy6kaXDdF6UQHBaKiqCQ/formResponse";
       const formPayload = new URLSearchParams();
       formPayload.append("emailAddress", email);
       formPayload.append("entry.154236407", name);
@@ -81,9 +81,10 @@ export default function Scene09Contact() {
       setName("");
       setEmail("");
       setMessage("");
-    } catch (err) {
-      console.error("Form error:", err);
-      window.location.href = `mailto:rishabhkankariya53@gmail.com?subject=Inquiry%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message)}`;
+    } catch {
+      window.location.href = `mailto:rishabhkankariya53@gmail.com?subject=Inquiry%20from%20${encodeURIComponent(
+        name
+      )}&body=${encodeURIComponent(message)}`;
     } finally {
       setIsSubmitting(false);
     }
@@ -98,123 +99,115 @@ export default function Scene09Contact() {
       id="contact"
       className="cinematic-scene min-h-screen flex flex-col justify-between relative overflow-hidden pt-16 pb-8"
     >
-      {/* Soft Geometric Violet & Amber Accent */}
-      <div className="absolute bottom-10 -right-16 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-[#EDE9FE]/60 dark:bg-[#8B5CF6]/10 -z-10 pointer-events-none" />
-      <div className="w-full max-w-6xl mx-auto space-y-12 my-auto">
-        {/* Scene Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-dashed border-[#1E293B]/20 dark:border-white/10 pb-6">
+      <div className="w-full max-w-6xl mx-auto space-y-10 my-auto">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-color)] pb-5">
           <div>
-            <span className="sticker-badge bg-[#F472B6] text-white mb-3">
-              GET IN TOUCH
+            <span className="tech-badge text-blue-600 dark:text-cyan-400 mb-3">
+              Get in Touch
             </span>
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1E293B] dark:text-white tracking-tight">
-              Ready to build?
-            </h3>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-color)] tracking-tight">
+              Ready to Build?
+            </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-[#1E293B]/70 dark:text-[#94A3B8] max-w-md font-medium">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md">
             Open for cloud engineering roles, DevOps automation, open-source initiatives, and technical collaborations.
           </p>
         </div>
 
         {/* Contact Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Direct Info & Social Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-4">
-              {/* Email Card */}
-              <div className="p-6 rounded-3xl border-2 border-[#1E293B] dark:border-white bg-white dark:bg-[#1E293B] shadow-[5px_5px_0px_0px_#1E293B] dark:shadow-[5px_5px_0px_0px_#F8FAFC] flex items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FBBF24] border-2 border-[#1E293B] text-[#1E293B] flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_0px_#1E293B]">
-                    <FaEnvelope size={20} />
+          {/* Direct Info & Socials */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="architect-card p-5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/25 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+                    Email Address
                   </div>
-                  <div>
-                    <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#64748B] dark:text-[#94A3B8]">
-                      EMAIL ADDRESS
-                    </div>
-                    <div className="text-sm font-black text-[#1E293B] dark:text-white break-all font-mono">
-                      rishabhkankariya53@gmail.com
-                    </div>
+                  <div className="text-xs sm:text-sm font-semibold text-[var(--text-color)] truncate font-mono">
+                    rishabhkankariya53@gmail.com
                   </div>
                 </div>
-
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={handleCopyEmail}
-                  className="p-2.5 px-3 rounded-full bg-[#FFFDF5] dark:bg-[#0F172A] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] dark:shadow-[2px_2px_0px_0px_#F8FAFC] hover:bg-[#FBBF24] text-xs flex items-center gap-1.5 text-[#1E293B] dark:text-white cursor-pointer font-bold"
-                  title="Copy email"
-                >
-                  {copiedEmail ? <FaCheck className="text-[#34D399]" size={12} /> : <FaCopy size={12} />}
-                  <span className="font-mono text-[11px]">{copiedEmail ? "Copied!" : "Copy"}</span>
-                </motion.button>
               </div>
 
-              {/* Location Card */}
-              <div className="p-6 rounded-3xl border-2 border-[#1E293B] dark:border-white bg-white dark:bg-[#1E293B] shadow-[5px_5px_0px_0px_#1E293B] dark:shadow-[5px_5px_0px_0px_#F8FAFC] flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#34D399] border-2 border-[#1E293B] text-[#1E293B] flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_0px_#1E293B]">
-                  <FaMapMarkerAlt size={20} />
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-xs font-mono font-medium flex items-center gap-1.5 text-[var(--text-color)] cursor-pointer shrink-0 transition-colors"
+                title="Copy email address"
+              >
+                {copiedEmail ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+                <span>{copiedEmail ? "Copied" : "Copy"}</span>
+              </button>
+            </div>
+
+            <div className="architect-card p-5 flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+                  Location
                 </div>
-                <div>
-                  <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#64748B] dark:text-[#94A3B8]">
-                    CURRENT BASE
-                  </div>
-                  <div className="text-sm font-black text-[#1E293B] dark:text-white">
-                    Ujjain, Madhya Pradesh, India
-                  </div>
+                <div className="text-sm font-semibold text-[var(--text-color)]">
+                  Ujjain, Madhya Pradesh, India
                 </div>
               </div>
             </div>
 
-            {/* Social Bento Grid */}
-            <div className="grid grid-cols-2 gap-4">
-              {socials.map((s, idx) => (
-                <motion.div
-                  key={idx}
-                  whileHover={{ y: -3, rotate: idx % 2 === 0 ? -1.5 : 1.5, scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 450, damping: 20 }}
+            <div className="grid grid-cols-2 gap-3.5">
+              {socials.map((s) => (
+                <Link
+                  key={s.name}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="architect-card p-4 flex flex-col items-center justify-center text-center gap-2.5 group hover:border-blue-500/40"
                 >
-                  <Link
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-5 rounded-3xl border-2 border-[#1E293B] dark:border-white bg-white dark:bg-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] dark:shadow-[4px_4px_0px_0px_#F8FAFC] hover:bg-[#FFFDF5] flex flex-col items-center justify-center text-center gap-3 group transition-all"
-                  >
-                    <div
-                      className="w-12 h-12 rounded-2xl border-2 border-[#1E293B] flex items-center justify-center shadow-[2px_2px_0px_0px_#1E293B]"
-                      style={{ backgroundColor: s.color, color: s.textColor }}
-                    >
-                      {s.icon}
-                    </div>
-                    <div>
-                      <span className="text-xs font-black text-[#1E293B] dark:text-white block group-hover:text-[#8B5CF6] transition-colors">
-                        {s.name}
-                      </span>
-                      <span className="text-[10px] font-mono text-[#64748B] dark:text-[#94A3B8] block truncate max-w-[120px]">
-                        {s.handle}
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
+                  <div className="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-secondary)] group-hover:text-blue-600 dark:group-hover:text-cyan-400 flex items-center justify-center transition-colors">
+                    {s.icon}
+                  </div>
+                  <div className="max-w-full">
+                    <span className="text-xs font-bold text-[var(--text-color)] block">
+                      {s.name}
+                    </span>
+                    <span className="text-[10px] font-mono text-[var(--text-muted)] block truncate max-w-[130px]">
+                      {s.handle}
+                    </span>
+                  </div>
+                </Link>
               ))}
             </div>
           </div>
 
-          {/* Right Column: Playful Message Form */}
+          {/* Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-3xl border-2 border-[#1E293B] dark:border-white bg-white dark:bg-[#1E293B] shadow-[8px_8px_0px_0px_#1E293B] dark:shadow-[8px_8px_0px_0px_#F8FAFC] space-y-6">
+            <div className="architect-card p-6 sm:p-8 space-y-5">
               <div>
-                <h4 className="text-2xl font-black text-[#1E293B] dark:text-white tracking-tight">
-                  Direct Inquiries
-                </h4>
-                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1 font-medium">
-                  Sent directly to Google Form endpoints for immediate review.
+                <h3 className="text-xl font-bold text-[var(--text-color)] tracking-tight">
+                  Direct Inquiry
+                </h3>
+                <p className="text-xs text-[var(--text-muted)] mt-1">
+                  Send a direct message for engineering opportunities or project inquiries.
                 </p>
               </div>
 
               {submitted && (
-                <div className="p-4 rounded-2xl bg-[#34D399]/20 border-2 border-[#1E293B] text-[#1E293B] text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-[3px_3px_0px_0px_#1E293B]">
-                  <FaCheck className="flex-shrink-0 text-[#1E293B] text-base" />
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium flex items-center gap-2.5"
+                >
+                  <Check className="w-4 h-4 shrink-0" />
                   <span>Your message has been sent successfully. Thank you for reaching out!</span>
                 </div>
               )}
@@ -222,60 +215,83 @@ export default function Scene09Contact() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono font-black text-[#1E293B] dark:text-white uppercase tracking-wider">
-                      FULL NAME <span className="text-[#F472B6]">*</span>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-mono font-semibold text-[var(--text-secondary)] uppercase tracking-wider"
+                    >
+                      Full Name <span className="text-blue-500">*</span>
                     </label>
                     <input
+                      id="contact-name"
+                      name="name"
                       type="text"
                       required
-                      placeholder="e.g. Rishabh Kankariya"
+                      autoComplete="name"
+                      placeholder="Rishabh Kankariya"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FFFDF5] dark:bg-[#0F172A] border-2 border-[#1E293B] dark:border-white focus:shadow-[4px_4px_0px_0px_#8B5CF6] focus:outline-none text-sm text-[#1E293B] dark:text-white placeholder:text-[#94A3B8] transition-all font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-strong)] focus:border-blue-500 user-invalid:border-red-500 text-sm text-[var(--text-color)] placeholder:text-[var(--text-muted)] transition-colors"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono font-black text-[#1E293B] dark:text-white uppercase tracking-wider">
-                      EMAIL ADDRESS <span className="text-[#F472B6]">*</span>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-mono font-semibold text-[var(--text-secondary)] uppercase tracking-wider"
+                    >
+                      Email Address <span className="text-blue-500">*</span>
                     </label>
                     <input
+                      id="contact-email"
+                      name="email"
                       type="email"
                       required
-                      placeholder="e.g. user@example.com"
+                      autoComplete="email"
+                      placeholder="you@company.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FFFDF5] dark:bg-[#0F172A] border-2 border-[#1E293B] dark:border-white focus:shadow-[4px_4px_0px_0px_#8B5CF6] focus:outline-none text-sm text-[#1E293B] dark:text-white placeholder:text-[#94A3B8] transition-all font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-strong)] focus:border-blue-500 user-invalid:border-red-500 text-sm text-[var(--text-color)] placeholder:text-[var(--text-muted)] transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-mono font-black text-[#1E293B] dark:text-white uppercase tracking-wider">
-                    YOUR MESSAGE <span className="text-[#F472B6]">*</span>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-mono font-semibold text-[var(--text-secondary)] uppercase tracking-wider"
+                  >
+                    Your Message <span className="text-blue-500">*</span>
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     required
                     rows={4}
-                    placeholder="Tell me about your project, questions, or collaboration..."
+                    placeholder="Tell me about your project, role, or technical collaboration..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FFFDF5] dark:bg-[#0F172A] border-2 border-[#1E293B] dark:border-white focus:shadow-[4px_4px_0px_0px_#8B5CF6] focus:outline-none text-sm text-[#1E293B] dark:text-white placeholder:text-[#94A3B8] transition-all font-medium resize-y"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-strong)] focus:border-blue-500 text-sm text-[var(--text-color)] placeholder:text-[var(--text-muted)] transition-colors resize-y"
                   />
                 </div>
 
                 <div className="pt-2 flex items-center justify-between flex-wrap gap-4">
-                  <CandyButton
+                  <Button
                     type="submit"
                     variant="primary"
                     disabled={isSubmitting}
-                    icon={isSubmitting ? <FaSpinner className="animate-spin" /> : <FaPaperPlane size={11} />}
+                    icon={
+                      isSubmitting ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Send className="w-3.5 h-3.5" />
+                      )
+                    }
                   >
                     {isSubmitting ? "Transmitting..." : "Transmit Message"}
-                  </CandyButton>
+                  </Button>
 
-                  <span className="text-xs font-mono font-bold text-[#64748B] dark:text-[#94A3B8]">
-                    STATUS: ALL SYSTEMS OPERATIONAL ✦
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                    STATUS: ALL SYSTEMS OPERATIONAL
                   </span>
                 </div>
               </form>
@@ -284,22 +300,21 @@ export default function Scene09Contact() {
         </div>
       </div>
 
-      {/* Playful Geometric Footer */}
-      <footer className="w-full max-w-6xl mx-auto pt-16 border-t-2 border-dashed border-[#1E293B]/20 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono font-bold text-[#64748B] dark:text-[#94A3B8]">
+      {/* Footer */}
+      <footer className="w-full max-w-6xl mx-auto pt-12 mt-12 border-t border-[var(--border-color)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--text-muted)]">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] border border-[#1E293B] animate-pulse" />
-          <span>© 2026 RISHABH KANKARIYA. PLAYFUL GEOMETRIC.</span>
+          <span className="w-2 h-2 rounded-full bg-emerald-500" />
+          <span>&copy; 2026 RISHABH KANKARIYA · CLOUD &amp; DEVOPS ARCHITECTURE</span>
         </div>
 
-        <motion.button
-          whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.95 }}
+        <button
+          type="button"
           onClick={scrollToTop}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#1E293B] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] dark:shadow-[2px_2px_0px_0px_#F8FAFC] hover:bg-[#FBBF24] hover:text-[#1E293B] text-[#1E293B] dark:text-white transition-colors cursor-pointer"
+          className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] hover:border-[var(--border-strong)] text-[var(--text-color)] transition-colors cursor-pointer"
         >
-          <span>RETURN TO TOP</span>
-          <FaArrowUp size={11} />
-        </motion.button>
+          <span>Return to Top</span>
+          <ArrowUp className="w-3.5 h-3.5" />
+        </button>
       </footer>
     </section>
   );
