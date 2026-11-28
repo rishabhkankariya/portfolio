@@ -9,14 +9,31 @@ import ParallaxBackground from "@/components/ParallaxBackground";
 import AiChatbotWidget from "@/components/AiChatbotWidget";
 
 export const metadata: Metadata = {
-  title: "Rishabh Kankariya // Cloud & DevOps Engineer",
-  description: "Playful, high-performance portfolio of Rishabh Kankariya — Cloud Architectures, Kubernetes, CI/CD Automation, and Scalable Systems.",
+  title: "Rishabh Kankariya — Cloud & DevOps Architect",
+  description:
+    "Cloud & DevOps Architect portfolio of Rishabh Kankariya — Multi-tier AWS & Azure Infrastructure, Kubernetes Orchestration, Terraform IaC, and CI/CD Automation.",
   icons: {
     icon: "/images/rk.png",
     shortcut: "/images/rk.png",
-    apple: "/images/rk.png", 
+    apple: "/images/rk.png",
   },
 };
+
+const themeInitScript = `
+(function(){
+  try {
+    var stored = localStorage.getItem('color-scheme') || localStorage.getItem('theme');
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta && (stored === 'light' || stored === 'dark')) {
+      meta.setAttribute('content', stored);
+    }
+    var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.classList.toggle('light', !dark);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -24,30 +41,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className="light"
-    >
-      <body className="antialiased max-w-full bg-[#FFFDF5] dark:bg-[#0F172A] text-[#1E293B] dark:text-[#F8FAFC] transition-colors duration-300">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="antialiased max-w-full bg-[var(--bg-color)] text-[var(--text-color)] transition-colors duration-200">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <ThemeProvider>
           <SmoothScroll>
-            {/* Playful Geometric Dot Grid & Parallax Background */}
             <ParallaxBackground />
-
-            {/* Global Command Palette (⌘K) */}
             <CommandPalette />
-
-            {/* Custom Interactive Cursor */}
             <CustomCursor />
-
-            {/* Playful Geometric Sticker Pill Header */}
             <Header />
-
-            {/* Main Content */}
             {children}
-
-            {/* Interactive Draggable AI Portfolio Assistant Widget */}
             <AiChatbotWidget />
           </SmoothScroll>
         </ThemeProvider>
