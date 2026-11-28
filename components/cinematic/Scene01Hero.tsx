@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import {
   ArrowRight,
@@ -10,17 +10,13 @@ import {
   Maximize2,
   Server,
   Cloud,
-  Boxes,
 } from "lucide-react";
 import { Button } from "../ui/Button";
 import { Spotlight } from "../motion-primitives/Spotlight";
-import { AnimatedTabs } from "../motion-primitives/AnimatedTabs";
-import CloudCore3D from "./CloudCore3D";
 import CloudArchitectureDiagram from "./CloudArchitectureDiagram";
 
 export default function Scene01Hero() {
   const heroRef = useRef<HTMLElement>(null);
-  const [visualMode, setVisualMode] = useState<"3d" | "topology">("3d");
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -120,35 +116,17 @@ export default function Scene01Hero() {
           </div>
         </div>
 
-        {/* Right Column: Interactive 3D Cluster Core & Architecture Topology */}
+        {/* Right Column: AWS Cloud Architecture Topology */}
         <div className="hero-stagger lg:col-span-6 w-full flex flex-col items-center lg:items-end">
-          <div className="w-full max-w-[490px] flex items-center justify-between gap-2 mb-3">
-            <AnimatedTabs
-              tabs={[
-                { id: "3d", label: "3D Cluster Core" },
-                { id: "topology", label: "AWS Topology" },
-              ]}
-              activeTab={visualMode}
-              onChange={(id) => setVisualMode(id as "3d" | "topology")}
-            />
-
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono font-medium text-[var(--text-muted)]">
-              {visualMode === "3d" ? (
-                <>
-                  <Boxes className="w-3.5 h-3.5 text-blue-500" />
-                  <span>Three.js WebGL</span>
-                </>
-              ) : (
-                <>
-                  <Cloud className="w-3.5 h-3.5 text-cyan-500" />
-                  <span>Multi-AZ Blueprint</span>
-                </>
-              )}
+          <div className="w-full max-w-[470px] flex justify-end mb-2.5">
+            <span className="tech-badge text-cyan-700 dark:text-cyan-300">
+              <Cloud className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
+              <span>AWS &amp; K8S PRODUCTION</span>
             </span>
           </div>
 
-          <Spotlight className="architect-card w-full max-w-[490px] p-4 sm:p-5">
-            {visualMode === "3d" ? <CloudCore3D /> : <CloudArchitectureDiagram />}
+          <Spotlight className="architect-card w-full max-w-[470px] p-4 sm:p-5 bg-dot-grid">
+            <CloudArchitectureDiagram />
           </Spotlight>
         </div>
       </div>
