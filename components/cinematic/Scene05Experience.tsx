@@ -1,15 +1,17 @@
 "use client";
 
 import React from "react";
-import { GraduationCap, Briefcase } from "lucide-react";
+import { motion } from "framer-motion";
+import { FaGraduationCap, FaBriefcase } from "react-icons/fa";
 
 const workRoles = [
   {
     title: "CodeAlpha",
     role: "Cloud Computing Intern",
     period: "May 2026 – Jun 2026",
-    desc: "Executed cloud deployment workflows on Linux and Microsoft Azure configuring Nginx, Cloudflare, and SSL. Took Smart Bus Pass System and AI Chatbot Platform from build to live production hosting.",
+    desc: "Worked hands-on with cloud deployment workflows on Linux and Microsoft Azure configuring Nginx, Cloudflare, and SSL. Took Smart Bus Pass System and AI Chatbot Platform from build to live production hosting.",
     tag: "Cloud Intern",
+    color: "#38BDF8",
   },
   {
     title: "Zone Of Engineering Innovators (ZEN)",
@@ -17,6 +19,7 @@ const workRoles = [
     period: "Feb 2026 – Present",
     desc: "Spearheaded technical workflows, campus-wide engineering initiatives, and student infrastructure development.",
     tag: "Leadership",
+    color: "#FBBF24",
   },
   {
     title: "Techfest, IIT Bombay",
@@ -24,6 +27,7 @@ const workRoles = [
     period: "Jun 2026 – Present",
     desc: "Representing Asia's largest science and technology festival, driving technical engagements and student outreach.",
     tag: "Ambassador",
+    color: "#F472B6",
   },
   {
     title: "Thinking Machines E-Learning Center",
@@ -31,20 +35,23 @@ const workRoles = [
     period: "Aug 2024 – Oct 2025",
     desc: "Trained in Core and Advanced Java (OOP, JDBC, servlets, file I/O) and built backend mini-projects with database connectivity.",
     tag: "Trainee",
+    color: "#8B5CF6",
   },
   {
     title: "Allsoft Infotech & Multimedia Pvt. Ltd.",
     role: "Front-End Development Intern",
     period: "Nov 2024 – Jan 2025",
-    desc: "Built and debugged responsive, cross-browser web layouts with HTML/CSS, aligning front-end interfaces with backend systems.",
+    desc: "Built and debugged responsive, cross-browser web layouts with HTML/CSS, aligning front-end code with backend systems.",
     tag: "Internship",
+    color: "#34D399",
   },
   {
-    title: "Manal Softtech Pvt. Ltd.",
+    title: "Manal Softech Pvt. Ltd.",
     role: "Web Development Intern",
     period: "Mar 2023 – Jun 2023",
     desc: "Built responsive websites with HTML, CSS, and JavaScript, and collaborated on backend integration and cross-browser testing.",
     tag: "Internship",
+    color: "#FBBF24",
   },
   {
     title: "Programmers Point Software Training Institute",
@@ -52,13 +59,14 @@ const workRoles = [
     period: "Sep 2022 – Mar 2023",
     desc: "Built strong foundations in C and C++ pointers, memory management, and OOP through hands-on problem-solving.",
     tag: "Training",
+    color: "#8B5CF6",
   },
 ];
 
 const educationHistory = [
   {
     title: "MIT ADT University, Pune",
-    degree: "B.Tech, Computer Science Engineering (Cloud Computing)",
+    degree: "B. Tech, Computer Science Engineering (Cloud Computing)",
     period: "Aug 2025 – Jun 2028 (Expected)",
     desc: "Maintaining CGPA: 8.70. Specializing in Cloud Computing, DevOps Automation, Microservices Architectures, and Linux Systems.",
     tag: "CGPA: 8.70",
@@ -83,110 +91,115 @@ export default function Scene05Experience() {
   return (
     <section
       id="experience"
-      className="cinematic-scene min-h-screen flex flex-col justify-center relative overflow-hidden"
+      className="cinematic-scene min-h-screen flex flex-col justify-center relative overflow-hidden my-8"
     >
-      <div className="w-full max-w-6xl mx-auto space-y-10">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-color)] pb-5">
+      {/* Soft Geometric Amber Pill Accent */}
+      <div className="absolute bottom-10 -right-20 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-[#FEF3C7]/60 dark:bg-[#FBBF24]/10 -z-10 pointer-events-none" />
+      <div className="w-full max-w-6xl mx-auto space-y-12">
+        {/* Scene Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-dashed border-[#1E293B]/20 dark:border-white/10 pb-6">
           <div>
-            <span className="tech-badge text-blue-600 dark:text-cyan-400 mb-3">
-              Roadmap &amp; Experience
+            <span className="sticker-badge bg-[#FBBF24] text-[#1E293B] mb-3">
+              ROADMAP & EXPERIENCE
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-color)] tracking-tight">
+            <h3 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1E293B] dark:text-white tracking-tight">
               Engineering Tenure
-            </h2>
+            </h3>
           </div>
 
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md">
+          <p className="text-sm sm:text-base text-[#1E293B]/70 dark:text-[#94A3B8] max-w-md font-medium">
             Chronological progression across industry internships, organizational leadership, and academic degrees.
           </p>
         </div>
 
         {/* Dual Timeline Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Experience Column */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25 flex items-center justify-center">
-                <Briefcase className="w-4 h-4" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Roles & Leadership Column */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-11 h-11 rounded-2xl bg-[#FBBF24] text-[#1E293B] border-2 border-[#1E293B] flex items-center justify-center shadow-[3px_3px_0px_0px_#1E293B]">
+                <FaBriefcase size={18} />
               </div>
-              <h3 className="text-xl font-bold text-[var(--text-color)]">
-                Experience &amp; Roles
-              </h3>
+              <h4 className="text-2xl font-black text-[#1E293B] dark:text-white">Experience & Roles</h4>
             </div>
 
-            <div className="relative border-l border-[var(--border-strong)] ml-4 pl-6 space-y-4">
+            <div className="relative border-l-4 border-dashed border-[#1E293B]/30 dark:border-white/20 ml-5 pl-6 sm:pl-8 space-y-6">
               {workRoles.map((job, idx) => (
-                <div key={idx} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-cyan-400 ring-4 ring-[var(--bg-color)]"
-                  />
+                <div key={idx} className="relative group">
+                  {/* Geometric Node Shape */}
+                  <span className="absolute -left-[35px] sm:-left-[43px] top-6 w-5 h-5 rounded-full bg-[#FBBF24] border-2 border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B]" />
 
-                  <div className="architect-card p-5">
-                    <div className="flex items-center justify-between flex-wrap gap-2 mb-1.5">
-                      <h4 className="text-base font-bold text-[var(--text-color)]">
+                  <motion.div
+                    whileHover={{ y: -3, scale: 1.01 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                    className="p-6 rounded-3xl border-2 border-[#1E293B] dark:border-white bg-white dark:bg-[#1E293B] shadow-[5px_5px_0px_0px_#1E293B] dark:shadow-[5px_5px_0px_0px_#F8FAFC]"
+                  >
+                    <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+                      <h5 className="text-lg font-black text-[#1E293B] dark:text-white">
                         {job.title}
-                      </h4>
-                      <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-secondary)]">
+                      </h5>
+                      <span
+                        className="text-xs font-mono font-black uppercase px-3 py-1 rounded-full border-2 border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B]"
+                        style={{ backgroundColor: job.color, color: "#1E293B" }}
+                      >
                         {job.tag}
                       </span>
                     </div>
 
-                    <div className="text-xs font-mono text-blue-600 dark:text-cyan-400 font-medium mb-2.5">
-                      {job.role} · {job.period}
+                    <div className="text-xs font-mono text-[#8B5CF6] dark:text-[#A78BFA] font-bold mb-3">
+                      {job.role} • {job.period}
                     </div>
 
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                    <p className="text-sm text-[#1E293B]/80 dark:text-[#94A3B8] font-medium leading-relaxed">
                       {job.desc}
                     </p>
-                  </div>
+                  </motion.div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Academic Column */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 flex items-center justify-center">
-                <GraduationCap className="w-4 h-4" />
+          {/* Academic Journey Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-11 h-11 rounded-2xl bg-[#8B5CF6] text-white border-2 border-[#1E293B] flex items-center justify-center shadow-[3px_3px_0px_0px_#1E293B]">
+                <FaGraduationCap size={20} />
               </div>
-              <h3 className="text-xl font-bold text-[var(--text-color)]">
-                Academic Journey
-              </h3>
+              <h4 className="text-2xl font-black text-[#1E293B] dark:text-white">Academic Journey</h4>
             </div>
 
-            <div className="relative border-l border-[var(--border-strong)] ml-4 pl-6 space-y-4">
+            <div className="relative border-l-4 border-dashed border-[#1E293B]/30 dark:border-white/20 ml-5 pl-6 sm:pl-8 space-y-6">
               {educationHistory.map((edu, idx) => (
-                <div key={idx} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-sm rotate-45 bg-emerald-500 ring-4 ring-[var(--bg-color)]"
-                  />
+                <div key={idx} className="relative group">
+                  {/* Geometric Diamond Node Shape */}
+                  <span className="absolute -left-[35px] sm:-left-[43px] top-6 w-5 h-5 rotate-45 bg-[#8B5CF6] border-2 border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B]" />
 
-                  <div className="architect-card p-5">
-                    <div className="flex items-center justify-between flex-wrap gap-2 mb-1.5">
-                      <h4 className="text-base font-bold text-[var(--text-color)]">
+                  <motion.div
+                    whileHover={{ y: -3, scale: 1.01 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                    className="p-6 rounded-3xl border-2 border-[#1E293B] dark:border-white bg-white dark:bg-[#1E293B] shadow-[5px_5px_0px_0px_#1E293B] dark:shadow-[5px_5px_0px_0px_#F8FAFC]"
+                  >
+                    <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+                      <h5 className="text-base sm:text-lg font-black text-[#1E293B] dark:text-white">
                         {edu.title}
-                      </h4>
-                      <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400">
+                      </h5>
+                      <span className="text-xs font-mono font-black uppercase px-3 py-1 rounded-full bg-[#34D399] text-[#1E293B] border-2 border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B]">
                         {edu.tag}
                       </span>
                     </div>
 
-                    <div className="text-xs font-mono text-blue-600 dark:text-cyan-400 font-medium mb-1">
+                    <div className="text-xs font-mono text-[#38BDF8] dark:text-[#60A5FA] font-bold mb-3">
                       {edu.degree}
                     </div>
 
-                    <div className="text-[11px] font-mono text-[var(--text-muted)] mb-2.5">
+                    <div className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8] font-bold mb-3">
                       {edu.period}
                     </div>
 
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                    <p className="text-sm text-[#1E293B]/80 dark:text-[#94A3B8] font-medium leading-relaxed">
                       {edu.desc}
                     </p>
-                  </div>
+                  </motion.div>
                 </div>
               ))}
             </div>

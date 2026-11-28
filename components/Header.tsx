@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Menu, X, Bot, Command } from "lucide-react";
+import { FaSun, FaMoon, FaBars, FaTimes, FaRobot } from "react-icons/fa";
 import { useTheme } from "@/contexts/ThemeContext";
 
 export default function Header() {
@@ -11,48 +11,47 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "About", href: "#about" },
-    { label: "Practice", href: "#capabilities" },
-    { label: "Work", href: "#projects" },
-    { label: "Roadmap", href: "#experience" },
-    { label: "Credentials", href: "#credentials" },
-    { label: "Contact", href: "#contact", isContact: true },
+    { label: "ABOUT", href: "#about" },
+    { label: "PRACTICE", href: "#capabilities" },
+    { label: "WORK", href: "#projects" },
+    { label: "ROADMAP", href: "#experience" },
+    { label: "CONTACT", href: "#contact", isContact: true },
   ];
 
   return (
     <>
       <motion.header
-        initial={{ y: -24, opacity: 0 }}
+        initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-3 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 pointer-events-none"
+        transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
+        className="fixed top-2.5 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 pointer-events-none"
       >
-        <div className="w-full max-w-5xl flex items-center justify-between px-4 sm:px-5 py-2 rounded-2xl bg-[var(--bg-card)]/85 backdrop-blur-xl border border-[var(--border-color)] shadow-[0_8px_30px_rgba(15,23,42,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] pointer-events-auto transition-all">
-          {/* Brand Mark */}
+        <div className="w-full max-w-4xl flex items-center justify-between px-4 sm:px-5 py-2 rounded-full bg-[#FFFDF5] dark:bg-[#1E293B] border-2 border-[#1E293B] dark:border-white shadow-[3px_3px_0px_0px_#1E293B] dark:shadow-[3px_3px_0px_0px_#F8FAFC] pointer-events-auto transition-all">
+          {/* Brand Monogram Sticker Pill */}
           <Link href="#hero" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white text-xs font-bold tracking-tight shadow-xs group-hover:scale-105 transition-transform">
+            <div className="w-7 h-7 rounded-full bg-[#8B5CF6] border-2 border-[#1E293B] flex items-center justify-center text-white text-xs font-black shadow-[2px_2px_0px_0px_#1E293B] group-hover:rotate-12 transition-transform">
               RK
             </div>
             <div className="flex flex-col">
-              <span className="text-xs sm:text-sm font-bold tracking-tight text-[var(--text-color)] group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+              <span className="text-xs sm:text-sm font-extrabold tracking-tight text-[#1E293B] dark:text-white group-hover:text-[#8B5CF6] transition-colors">
                 Rishabh Kankariya
               </span>
-              <span className="text-[10px] font-mono text-[var(--text-muted)] hidden sm:inline">
-                Cloud &amp; DevOps Architect
+              <span className="text-[10px] font-mono text-[#64748B] dark:text-[#94A3B8] font-bold hidden sm:inline">
+                DevOps & Cloud Engineer
               </span>
             </div>
           </Link>
 
-          {/* Navigation Links */}
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-1 text-xs font-medium">
+          {/* Playful Geometric Navigation Pills */}
+          <nav className="hidden md:flex items-center gap-1.5 lg:gap-2.5 text-xs font-extrabold tracking-wider">
             {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className={`px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-full transition-all duration-200 border-2 whitespace-nowrap ${
                   item.isContact
-                    ? "bg-blue-600 text-white hover:bg-blue-700 font-semibold ml-1"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-color)] hover:bg-[var(--bg-secondary)]"
+                    ? "bg-[#FBBF24] text-[#1E293B] border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[3px_3px_0px_0px_#1E293B]"
+                    : "border-transparent text-[#1E293B] dark:text-[#F8FAFC] hover:border-[#1E293B] dark:hover:border-white hover:bg-[#F472B6]/15 hover:shadow-[2px_2px_0px_0px_#1E293B] dark:hover:shadow-[2px_2px_0px_0px_#F8FAFC]"
                 }`}
               >
                 {item.label}
@@ -60,90 +59,85 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Quick Actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent("toggle-command-palette"))}
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--text-color)] transition-colors cursor-pointer"
-              title="Open Command Palette (Ctrl+K)"
-            >
-              <Command className="w-3 h-3" />
-              <span>K</span>
-            </button>
+          {/* Quick Actions (AI Assistant + Theme Switcher + Mobile Menu) */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            {/* Divider between nav links and actions */}
+            <div className="h-4 w-[2px] bg-[#1E293B]/20 dark:bg-white/20 hidden md:block mx-0.5 rounded-full" />
 
-            <button
-              type="button"
+            {/* AI Assistant Pill Button */}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => window.dispatchEvent(new CustomEvent("open-ai-chatbot"))}
-              className="whitespace-nowrap px-3 py-1.5 rounded-lg bg-blue-600/10 hover:bg-blue-600/20 text-blue-700 dark:text-cyan-300 border border-blue-500/25 font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
-              title="Open AI Assistant"
+              className="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-[#8B5CF6] text-white font-black text-xs tracking-wide flex items-center gap-1.5 border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] dark:shadow-[2px_2px_0px_0px_#F8FAFC] cursor-pointer hover:bg-[#7C3AED] transition-all shrink-0"
+              title="Open AI Chatbot Assistant"
             >
-              <Bot className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">AI Assistant</span>
-              <span className="sm:hidden">AI</span>
-            </button>
+              <FaRobot size={12} className="text-[#FBBF24] shrink-0" />
+              <span>AI ASSISTANT</span>
+            </motion.button>
 
-            <button
-              type="button"
+            {/* Playful Theme Switcher Button */}
+            <motion.button
+              whileHover={{ scale: 1.1, rotate: 8 }}
+              whileTap={{ scale: 0.9 }}
               onClick={toggleTheme}
-              className="w-8 h-8 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--text-color)] flex items-center justify-center cursor-pointer transition-colors shrink-0"
-              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-              title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              className="w-8 h-8 rounded-full bg-[#FBBF24] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] dark:shadow-[2px_2px_0px_0px_#F8FAFC] text-[#1E293B] flex items-center justify-center cursor-pointer transition-colors shrink-0"
+              aria-label="Toggle Theme"
             >
-              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
+              {theme === "dark" ? <FaSun size={13} /> : <FaMoon size={12} />}
+            </motion.button>
 
+            {/* Mobile Menu Button */}
             <button
-              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden w-8 h-8 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-color)] flex items-center justify-center cursor-pointer shrink-0"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
+              className="md:hidden w-8 h-8 rounded-full bg-white dark:bg-[#334155] text-[#1E293B] dark:text-white border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] flex items-center justify-center cursor-pointer shrink-0"
+              aria-label="Toggle Mobile Menu"
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileMenuOpen ? <FaTimes size={13} /> : <FaBars size={13} />}
             </button>
           </div>
         </div>
       </motion.header>
 
-      {/* Mobile Menu Drawer */}
+      {/* Playful Mobile Menu Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-4 top-20 z-40 bg-[var(--bg-card)]/95 backdrop-blur-xl border border-[var(--border-strong)] rounded-2xl p-4 shadow-2xl flex flex-col gap-2 lg:hidden"
+            initial={{ opacity: 0, scale: 0.95, y: -20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -20 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+            className="fixed inset-x-4 top-20 z-40 bg-[#FFFDF5] dark:bg-[#1E293B] border-3 border-[#1E293B] dark:border-white rounded-3xl p-6 shadow-[8px_8px_0px_0px_#1E293B] dark:shadow-[8px_8px_0px_0px_#F8FAFC] flex flex-col gap-4 md:hidden"
           >
-            <nav aria-label="Mobile" className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-3 font-extrabold text-lg">
               {navItems.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                    item.isContact
-                      ? "bg-blue-600 text-white"
-                      : "text-[var(--text-color)] hover:bg-[var(--bg-secondary)]"
-                  }`}
+                  className="px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0F172A] border-2 border-[#1E293B] dark:border-white shadow-[3px_3px_0px_0px_#1E293B] text-[#1E293B] dark:text-white hover:bg-[#FBBF24] hover:text-[#1E293B] transition-colors"
                 >
                   {item.label}
                 </Link>
               ))}
-            </nav>
 
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                window.dispatchEvent(new CustomEvent("open-ai-chatbot"));
-              }}
-              className="mt-1 px-4 py-2.5 rounded-xl bg-blue-600/10 text-blue-600 dark:text-cyan-400 border border-blue-500/25 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Bot className="w-4 h-4" />
-              <span>Open AI Assistant</span>
-            </button>
+              {/* Mobile AI Assistant Button */}
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  window.dispatchEvent(new CustomEvent("open-ai-chatbot"));
+                }}
+                className="px-4 py-2.5 rounded-2xl bg-[#8B5CF6] text-white font-extrabold flex items-center justify-center gap-2 border-2 border-[#1E293B] dark:border-white shadow-[3px_3px_0px_0px_#1E293B] cursor-pointer"
+              >
+                <FaRobot size={15} className="text-[#FBBF24]" />
+                <span>OPEN AI ASSISTANT</span>
+              </button>
+            </div>
+
+            <div className="pt-4 border-t-2 border-dashed border-[#1E293B]/20 flex items-center justify-between text-xs font-mono font-bold">
+              <span>RK.DEV // 2026</span>
+              <span className="text-[#8B5CF6]">PLAYFUL GEOMETRIC</span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

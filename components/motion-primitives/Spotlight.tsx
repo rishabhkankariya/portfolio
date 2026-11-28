@@ -14,8 +14,8 @@ interface SpotlightProps {
 export function Spotlight({
   children,
   className = "",
-  size = 380,
-  color = "rgba(59, 130, 246, 0.12)",
+  size = 350,
+  color = "rgba(243, 180, 74, 0.15)",
 }: SpotlightProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -23,6 +23,7 @@ export function Spotlight({
   const mouseX = useSpring(0, { stiffness: 300, damping: 30 });
   const mouseY = useSpring(0, { stiffness: 300, damping: 30 });
 
+  // Unconditional top-level hook call strictly following Rules of Hooks
   const background = useTransform(
     [mouseX, mouseY],
     ([x, y]) =>
@@ -48,7 +49,6 @@ export function Spotlight({
       className={`relative overflow-hidden ${className}`}
     >
       <motion.div
-        aria-hidden="true"
         className="pointer-events-none absolute -inset-px z-10 transition-opacity duration-300"
         style={{
           background,

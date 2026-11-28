@@ -2,100 +2,115 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, Mail, ShieldCheck } from "lucide-react";
-import { Button } from "../ui/Button";
-import { Spotlight } from "../motion-primitives/Spotlight";
+import { motion } from "framer-motion";
+import { FaArrowRight, FaEnvelope } from "react-icons/fa";
+import { CandyButton } from "../CandyButton";
+import { AsteriskBadge, RotatingStar } from "../GeometricShapes";
 
 export default function Scene03About() {
   return (
     <section
       id="about"
-      className="cinematic-scene min-h-screen flex flex-col justify-center relative overflow-hidden"
+      className="cinematic-scene min-h-screen flex flex-col justify-center relative overflow-hidden my-8"
     >
-      <div className="w-full max-w-6xl mx-auto space-y-10">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-color)] pb-5">
-          <div>
-            <span className="tech-badge text-blue-600 dark:text-cyan-400 mb-3">
-              Background &amp; Leadership
+      <div className="w-full max-w-6xl mx-auto space-y-8">
+        {/* Header Tag */}
+        <div className="flex items-center justify-between border-b-2 border-dashed border-[#1E293B]/20 dark:border-white/10 pb-4">
+          <div className="flex items-center gap-3">
+            <span className="sticker-badge bg-[#F472B6] text-white">
+              BACKGROUND & LEADERSHIP
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-color)] tracking-tight">
-              About &amp; Practice
-            </h2>
           </div>
 
-          <span className="text-xs font-mono text-[var(--text-muted)]">
+          <span className="text-xs font-mono font-bold text-[#64748B] dark:text-[#94A3B8] hidden sm:inline">
             ZONE OF ENGINEERING INNOVATORS (ZEN)
           </span>
         </div>
 
-        {/* Grid */}
+        {/* Playful Geometric Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Narrative */}
-          <div className="lg:col-span-7 space-y-5">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[var(--text-color)] tracking-tight leading-tight">
-              Engineering cloud platforms with{" "}
-              <span className="text-blue-600 dark:text-cyan-400">
-                precision and resilience.
+          {/* Left Column: Narrative */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-block">
+              <AsteriskBadge text="DevOps Leadership" color="#FBBF24" />
+            </div>
+
+            <h3 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1E293B] dark:text-white tracking-tight leading-tight">
+              Engineering with <br />
+              <span className="text-[#8B5CF6] dark:text-[#A78BFA] underline decoration-wavy decoration-[#FBBF24]">
+                precision and scale.
               </span>
             </h3>
 
-            <div className="space-y-4 text-base text-[var(--text-secondary)] leading-relaxed">
+            <div className="space-y-4 text-base sm:text-lg text-[#1E293B]/80 dark:text-[#94A3B8] font-medium leading-relaxed">
               <p>
-                I am a <strong className="text-[var(--text-color)] font-semibold">B.Tech Computer Science and Engineering</strong> student at MIT-ADT University and serve as the{" "}
-                <strong className="text-[var(--text-color)] font-semibold">Technical Secretary</strong> at the Zone of Engineering Innovators (ZEN).
+                I am a <strong className="text-[#1E293B] dark:text-white font-extrabold">B.Tech Computer Science and Engineering</strong> student at MIT-ADT University and serve as the <strong className="text-[#1E293B] dark:text-white font-extrabold">Technical Secretary</strong> at the Zone of Engineering Innovators (ZEN).
               </p>
               <p>
-                My engineering focus centers on cloud-native architecture: provisioning multi-tier AWS and Azure deployments, automating CI/CD workflows with GitHub Actions, containerizing microservices with Docker, and operating resilient Kubernetes clusters.
+                My focus lies in cloud-native paradigms: configuring multi-tier AWS deployments, automating continuous delivery through GitHub Actions, containerizing services with Docker, and scaling resilient Kubernetes workloads.
               </p>
-              <p className="text-sm sm:text-base text-[var(--text-muted)]">
-                Modern software infrastructure should be declarative, observable, cost-efficient, and secure by default.
+              <p className="text-sm sm:text-base text-[#64748B] dark:text-[#94A3B8]">
+                I believe modern software infrastructure must be self-healing, cost-efficient, and secure by default.
               </p>
             </div>
 
-            <div className="pt-3 flex flex-wrap items-center gap-3">
-              <Button href="#contact" variant="primary" icon={<Mail className="w-4 h-4" />}>
-                Let&apos;s Collaborate
-              </Button>
+            <div className="pt-4 flex flex-wrap items-center gap-4">
+              <CandyButton
+                href="#contact"
+                variant="primary"
+                icon={<FaEnvelope size={11} />}
+              >
+                Let's Collaborate
+              </CandyButton>
 
-              <Button
+              <CandyButton
                 href="#capabilities"
                 variant="secondary"
-                icon={<ArrowRight className="w-4 h-4" />}
+                icon={<FaArrowRight size={11} />}
               >
                 View Core Disciplines
-              </Button>
+              </CandyButton>
             </div>
           </div>
 
-          {/* Portrait Card */}
+          {/* Right Column: Custom Portrait Showcase Card */}
           <div className="lg:col-span-5 flex justify-center">
-            <Spotlight className="architect-card w-full max-w-[400px] p-3.5 flex flex-col justify-between group">
-              <div className="relative w-full aspect-[3/3.7] rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-secondary)]">
+            <motion.div
+              whileHover={{ rotate: -1, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+              className="sticker-card w-full max-w-[420px] bg-white dark:bg-[#1E293B] border-2 border-[#1E293B] dark:border-white rounded-3xl shadow-[8px_8px_0px_0px_#1E293B] dark:shadow-[8px_8px_0px_0px_#F8FAFC] relative overflow-hidden p-3 sm:p-4 flex flex-col justify-between group"
+            >
+              {/* Floating Star in Corner */}
+              <div className="absolute top-4 right-4 z-20 pointer-events-none">
+                <RotatingStar size={28} color="#FBBF24" />
+              </div>
+
+              {/* Portrait Image Frame */}
+              <div className="relative w-full aspect-[3/3.8] rounded-2xl overflow-hidden border-2 border-[#1E293B] dark:border-white/20 bg-[#FFFDF5] shadow-[inset_0_2px_8px_rgba(30,41,59,0.06)] select-none">
                 <Image
                   src="/images/rishabh-about.jpg"
-                  alt="Portrait of Rishabh Kankariya, Cloud and DevOps Engineer"
+                  alt="Rishabh Kankariya - Cloud & DevOps Architecture"
                   fill
                   priority
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  sizes="(max-width: 768px) 100vw, 420px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105 select-none pointer-events-none"
                 />
               </div>
 
-              <div className="w-full flex items-center justify-between pt-3.5 px-1">
+              {/* Bottom Status Bar */}
+              <div className="w-full flex items-center justify-between pt-3 px-2 z-10">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span className="text-xs font-mono font-semibold text-[var(--text-color)]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] border border-[#1E293B] animate-pulse" />
+                  <span className="text-xs font-mono font-black text-[#1E293B] dark:text-white uppercase">
                     Rishabh Kankariya
                   </span>
                 </div>
 
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold">
-                  <ShieldCheck className="w-3 h-3" />
-                  <span>OPEN FOR ROLES</span>
+                <span className="sticker-badge bg-[#34D399] text-[#1E293B] text-[10px]">
+                  OPEN FOR ROLES
                 </span>
               </div>
-            </Spotlight>
+            </motion.div>
           </div>
         </div>
       </div>

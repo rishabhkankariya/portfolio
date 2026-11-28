@@ -2,140 +2,137 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Users, Globe, Server, Database, Layers, Activity } from "lucide-react";
+import {
+  FaUsers,
+  FaGlobe,
+  FaServer,
+  FaDatabase,
+  FaLayerGroup,
+  FaChartLine,
+} from "react-icons/fa";
 import { SiAmazonroute53, SiAmazons3, SiRedis } from "react-icons/si";
 
 export default function CloudArchitectureDiagram() {
   return (
-    <div className="relative w-full h-full py-2 px-1 flex flex-col items-center justify-between text-[var(--text-color)] select-none gap-2">
-      {/* 1. Top Tier: Global Users */}
+    <div className="relative w-full h-full p-2 sm:p-3 flex flex-col items-center justify-between text-[#1E293B] dark:text-white select-none gap-2">
+      {/* 1. Top Tier: Users */}
       <motion.div
-        whileHover={{ scale: 1.03 }}
-        transition={{ duration: 0.15 }}
-        className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs font-mono font-semibold shadow-sm"
+        whileHover={{ scale: 1.06 }}
+        className="flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8B5CF6] text-white border-2 border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B] z-10"
       >
-        <Users className="w-3.5 h-3.5" />
-        <span>Users</span>
+        <FaUsers size={12} />
+        <span className="text-xs font-mono font-bold">Users</span>
       </motion.div>
 
-      <div className="h-3 w-px border-l border-dashed border-blue-500/50" />
+      {/* Down Arrow connector */}
+      <div className="h-2.5 w-0.5 border-l-2 border-dashed border-[#8B5CF6]/50" />
 
-      {/* 2. Route 53 DNS */}
+      {/* 2. Route 53 DNS Tier */}
       <motion.div
-        whileHover={{ scale: 1.02 }}
-        transition={{ duration: 0.15 }}
-        className="flex items-center gap-2.5 px-4 py-1.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] shadow-2xs"
+        whileHover={{ scale: 1.04 }}
+        className="flex items-center gap-2 px-3.5 py-1 rounded-xl bg-white dark:bg-[#0F172A] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] z-10"
       >
-        <div className="w-5 h-5 rounded-md bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+        <div className="w-5 h-5 rounded-md bg-[#8B5CF6]/15 border border-[#8B5CF6] flex items-center justify-center text-[#8B5CF6]">
           <SiAmazonroute53 size={11} />
         </div>
-        <span className="text-xs font-mono font-semibold">Route 53</span>
+        <span className="text-xs font-mono font-bold">Route 53</span>
       </motion.div>
 
-      <div className="h-3 w-px border-l border-dashed border-blue-500/50" />
+      {/* Down Arrow connector */}
+      <div className="h-2.5 w-0.5 border-l-2 border-dashed border-[#8B5CF6]/50" />
 
-      {/* 3. CloudFront CDN */}
+      {/* 3. CloudFront CDN Tier */}
       <motion.div
-        whileHover={{ scale: 1.02 }}
-        transition={{ duration: 0.15 }}
-        className="flex items-center gap-2.5 px-4 py-1.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] shadow-2xs"
+        whileHover={{ scale: 1.04 }}
+        className="flex items-center gap-2 px-3.5 py-1 rounded-xl bg-white dark:bg-[#0F172A] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] z-10"
       >
-        <div className="w-5 h-5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
-          <Globe className="w-3.5 h-3.5" />
+        <div className="w-5 h-5 rounded-md bg-[#38BDF8]/15 border border-[#38BDF8] flex items-center justify-center text-[#38BDF8]">
+          <FaGlobe size={11} />
         </div>
-        <span className="text-xs font-mono font-semibold">CloudFront (CDN)</span>
+        <span className="text-xs font-mono font-bold">CloudFront (CDN)</span>
       </motion.div>
 
-      <div className="h-3 w-px border-l border-dashed border-blue-500/50" />
+      {/* Down Arrow connector */}
+      <div className="h-2.5 w-0.5 border-l-2 border-dashed border-[#8B5CF6]/50" />
 
       {/* 4. Application Load Balancer */}
       <motion.div
-        whileHover={{ scale: 1.02 }}
-        transition={{ duration: 0.15 }}
-        className="flex items-center gap-2.5 px-4 py-1.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] shadow-2xs"
+        whileHover={{ scale: 1.04 }}
+        className="flex items-center gap-2 px-3.5 py-1 rounded-xl bg-white dark:bg-[#0F172A] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] z-10"
       >
-        <div className="w-5 h-5 rounded-md bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-          <Layers className="w-3.5 h-3.5" />
+        <div className="w-5 h-5 rounded-md bg-[#F472B6]/15 border border-[#F472B6] flex items-center justify-center text-[#F472B6]">
+          <FaLayerGroup size={11} />
         </div>
-        <span className="text-xs font-mono font-semibold">Application Load Balancer</span>
+        <span className="text-xs font-mono font-bold">Application Load Balancer</span>
       </motion.div>
 
-      {/* Forking connector */}
-      <div className="w-3/4 h-2.5 border-t border-l border-r border-dashed border-blue-500/45 rounded-t-md" />
+      {/* Forking connector line */}
+      <div className="w-3/4 h-2 border-t-2 border-l-2 border-r-2 border-dashed border-[#8B5CF6]/40 rounded-t-sm" />
 
-      {/* 5. Compute Tier: ECS Backend & Frontend */}
-      <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
+      {/* 5. Compute Tier: ECS Frontend & Backend */}
+      <div className="grid grid-cols-2 gap-2.5 w-full max-w-sm z-10">
+        {/* Backend Service */}
         <motion.div
           whileHover={{ y: -1 }}
-          className="p-2.5 rounded-xl bg-[var(--bg-card)] border border-blue-500/35 shadow-2xs flex flex-col gap-2"
+          className="p-2.5 rounded-xl bg-[#FFFDF5] dark:bg-[#0F172A] border-2 border-[#FBBF24] shadow-[2px_2px_0px_0px_#FBBF24] flex flex-col gap-1.5"
         >
-          <div className="text-[11px] font-mono font-semibold flex items-center justify-between">
+          <div className="text-[10px] sm:text-xs font-mono font-black text-[#1E293B] dark:text-white flex items-center justify-between">
             <span>ECS (Backend)</span>
-            <Server className="w-3.5 h-3.5 text-blue-500" />
+            <FaServer size={10} className="text-[#FBBF24]" />
           </div>
           <div className="flex gap-1 justify-center">
-            {["api-1", "api-2", "api-3"].map((pod) => (
-              <span
-                key={pod}
-                className="px-1.5 py-0.5 rounded bg-blue-500/10 border border-blue-500/30 text-[9px] font-mono font-semibold text-blue-700 dark:text-blue-300"
-              >
-                {pod}
-              </span>
-            ))}
+            <span className="px-1.5 py-0.5 rounded bg-[#FBBF24]/20 border border-[#FBBF24] text-[9px] font-mono font-bold">api-1</span>
+            <span className="px-1.5 py-0.5 rounded bg-[#FBBF24]/20 border border-[#FBBF24] text-[9px] font-mono font-bold">api-2</span>
+            <span className="px-1.5 py-0.5 rounded bg-[#FBBF24]/20 border border-[#FBBF24] text-[9px] font-mono font-bold">api-3</span>
           </div>
         </motion.div>
 
+        {/* Frontend Service */}
         <motion.div
           whileHover={{ y: -1 }}
-          className="p-2.5 rounded-xl bg-[var(--bg-card)] border border-cyan-500/35 shadow-2xs flex flex-col gap-2"
+          className="p-2.5 rounded-xl bg-[#FFFDF5] dark:bg-[#0F172A] border-2 border-[#38BDF8] shadow-[2px_2px_0px_0px_#38BDF8] flex flex-col gap-1.5"
         >
-          <div className="text-[11px] font-mono font-semibold flex items-center justify-between">
+          <div className="text-[10px] sm:text-xs font-mono font-black text-[#1E293B] dark:text-white flex items-center justify-between">
             <span>ECS (Frontend)</span>
-            <Globe className="w-3.5 h-3.5 text-cyan-500" />
+            <FaGlobe size={10} className="text-[#38BDF8]" />
           </div>
           <div className="flex gap-1 justify-center">
-            {["web-1", "web-2", "web-3"].map((pod) => (
-              <span
-                key={pod}
-                className="px-1.5 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30 text-[9px] font-mono font-semibold text-cyan-700 dark:text-cyan-300"
-              >
-                {pod}
-              </span>
-            ))}
+            <span className="px-1.5 py-0.5 rounded bg-[#38BDF8]/20 border border-[#38BDF8] text-[9px] font-mono font-bold">web-1</span>
+            <span className="px-1.5 py-0.5 rounded bg-[#38BDF8]/20 border border-[#38BDF8] text-[9px] font-mono font-bold">web-2</span>
+            <span className="px-1.5 py-0.5 rounded bg-[#38BDF8]/20 border border-[#38BDF8] text-[9px] font-mono font-bold">web-3</span>
           </div>
         </motion.div>
       </div>
 
-      <div className="h-2.5 w-px border-l border-dashed border-blue-500/45" />
+      {/* Down connector line */}
+      <div className="h-2 w-0.5 border-l-2 border-dashed border-[#8B5CF6]/40" />
 
-      {/* 6. Managed Data Tier */}
-      <div className="w-full max-w-sm px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] shadow-2xs flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold">
-          <Database className="w-3.5 h-3.5 text-blue-500" />
+      {/* 6. Managed Data Tier: RDS, ElastiCache & S3 */}
+      <div className="w-full max-w-sm p-2 rounded-xl bg-white dark:bg-[#0F172A] border-2 border-[#1E293B] dark:border-white shadow-[2px_2px_0px_0px_#1E293B] flex items-center justify-between gap-1.5 z-10">
+        <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-mono font-bold text-[#1E293B] dark:text-white">
+          <FaDatabase className="text-[#38BDF8]" size={11} />
           <span>RDS</span>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold">
-          <SiRedis className="text-amber-500" size={12} />
+        <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-mono font-bold text-[#1E293B] dark:text-white">
+          <SiRedis className="text-[#EF4444]" size={11} />
           <span>ElastiCache</span>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold">
-          <SiAmazons3 className="text-emerald-500" size={12} />
+        <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-mono font-bold text-[#1E293B] dark:text-white">
+          <SiAmazons3 className="text-[#34D399]" size={11} />
           <span>S3 Bucket</span>
         </div>
       </div>
 
-      <div className="h-2.5 w-px border-l border-dashed border-blue-500/45" />
+      {/* Down connector line */}
+      <div className="h-2 w-0.5 border-l-2 border-dashed border-[#8B5CF6]/40" />
 
-      {/* 7. Bottom Monitoring Tier */}
+      {/* 7. Bottom Monitoring Tier: CloudWatch */}
       <motion.div
-        whileHover={{ scale: 1.02 }}
-        transition={{ duration: 0.15 }}
-        className="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-emerald-700 dark:text-emerald-400"
+        whileHover={{ scale: 1.04 }}
+        className="flex items-center gap-2 px-3.5 py-1 rounded-xl bg-[#8B5CF6]/15 border-2 border-[#8B5CF6] text-[#8B5CF6] dark:text-[#A78BFA] shadow-[2px_2px_0px_0px_#8B5CF6] z-10"
       >
-        <Activity className="w-3.5 h-3.5" />
-        <span className="text-xs font-mono font-semibold">
-          CloudWatch (Monitoring &amp; Logs)
-        </span>
+        <FaChartLine size={12} />
+        <span className="text-xs font-mono font-black">CloudWatch (Monitoring & Logs)</span>
       </motion.div>
     </div>
   );

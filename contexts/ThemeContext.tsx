@@ -1,125 +1,65 @@
 'use client'
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react'
 
-export type Theme = 'light' | 'dark'
+type Theme = 'light' | 'dark'
 
 interface ThemeContextType {
   theme: Theme
   toggleTheme: () => void
-  resetToSystem: () => void
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
-function applyThemeToDOM(resolved: Theme, storedOverride: Theme | null) {
+function applyTheme(next: Theme) {
   const root = document.documentElement
-  root.setAttribute('data-theme', resolved)
-  if (resolved === 'dark') {
+  root.setAttribute('data-theme', next)
+  if (next === 'dark') {
     root.classList.add('dark')
     root.classList.remove('light')
   } else {
     root.classList.add('light')
     root.classList.remove('dark')
   }
-
-  const meta = document.querySelector('meta[name="color-scheme"]')
-  if (meta) {
-    meta.setAttribute('content', storedOverride ?? 'light dark')
-  }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark')
+  const [theme, setTheme] = useState<Theme>('light')
+  const hydratedRef = useRef(false)
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-
-    const syncFromEnvironment = () => {
-      try {
-        const stored = localStorage.getItem('color-scheme') as Theme | null
-        const legacy = localStorage.getItem('theme') as Theme | null
-        const override = stored === 'light' || stored === 'dark'
-          ? stored
-          : legacy === 'light' || legacy === 'dark'
-          ? legacy
-          : null
-
-        const resolved: Theme = override ?? (mediaQuery.matches ? 'dark' : 'light')
-        setTheme(resolved)
-        applyThemeToDOM(resolved, override)
-      } catch {
-        const resolved: Theme = mediaQuery.matches ? 'dark' : 'light'
-        setTheme(resolved)
-        applyThemeToDOM(resolved, null)
-      }
+    try {
+      const savedTheme = localStorage.getItem('theme') as Theme | null
+      const initial: Theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light'
+      setTheme(initial)
+      applyTheme(initial)
+    } catch {
+      applyTheme('light')
     }
-
-    syncFromEnvironment()
-
-    const handleMediaChange = (e: MediaQueryListEvent) => {
-      try {
-        const stored = localStorage.getItem('color-scheme')
-        if (!stored) {
-          const resolved: Theme = e.matches ? 'dark' : 'light'
-          setTheme(resolved)
-          applyThemeToDOM(resolved, null)
-        }
-      } catch {
-        const resolved: Theme = e.matches ? 'dark' : 'light'
-        setTheme(resolved)
-        applyThemeToDOM(resolved, null)
-      }
-    }
-
-    const handleStorage = (e: StorageEvent) => {
-      if (e.key === 'color-scheme' || e.key === 'theme') {
-        syncFromEnvironment()
-      }
-    }
-
-    mediaQuery.addEventListener('change', handleMediaChange)
-    window.addEventListener('storage', handleStorage)
-    return () => {
-      mediaQuery.removeEventListener('change', handleMediaChange)
-      window.removeEventListener('storage', handleStorage)
-    }
+    hydratedRef.current = true
   }, [])
 
-  const toggleTheme = () => {
-    const target: Theme = theme === 'light' ? 'dark' : 'light'
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const systemTheme: Theme = systemPrefersDark ? 'dark' : 'light'
-
+  useEffect(() => {
+    if (!hydratedRef.current) return
+    applyTheme(theme)
     try {
-      if (target === systemTheme) {
-        localStorage.removeItem('color-scheme')
-        localStorage.removeItem('theme')
-        applyThemeToDOM(target, null)
-      } else {
-        localStorage.setItem('color-scheme', target)
-        localStorage.setItem('theme', target)
-        applyThemeToDOM(target, target)
-      }
-    } catch {
-      applyThemeToDOM(target, target)
-    }
-
-    setTheme(target)
-  }
-
-  const resetToSystem = () => {
-    const systemTheme: Theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    try {
-      localStorage.removeItem('color-scheme')
-      localStorage.removeItem('theme')
+      localStorage.setItem('theme', theme)
     } catch {}
-    setTheme(systemTheme)
-    applyThemeToDOM(systemTheme, null)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme(prev => {
+      const next: Theme = prev === 'light' ? 'dark' : 'light'
+      applyTheme(next)
+      try {
+        localStorage.setItem('theme', next)
+      } catch {}
+      return next
+    })
   }
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, resetToSystem }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   )
